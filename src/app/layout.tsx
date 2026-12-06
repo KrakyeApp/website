@@ -47,6 +47,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html
       lang="en"
       className={`${display.variable} ${serif.variable} ${sans.variable} ${mono.variable} ${hand.variable} antialiased`}
+      suppressHydrationWarning
     >
       <body>{children}</body>
     </html>
