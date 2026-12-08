@@ -31,6 +31,16 @@ export const site = {
   whatsapp: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '').replace(/\D/g, ''),
   /** A phone number to show as written, e.g. +233 20 123 4567. */
   phone: process.env.NEXT_PUBLIC_CONTACT_PHONE ?? '',
+  /**
+   * Who stands behind the terms and privacy policy. Apple asks for the developer's name and address
+   * in an app's terms, so set both before the apps go live.
+   */
+  legal: {
+    name: process.env.NEXT_PUBLIC_LEGAL_NAME ?? 'Krakye',
+    address: process.env.NEXT_PUBLIC_LEGAL_ADDRESS ?? '',
+    country: 'Ghana',
+  },
+  supportUrl: '/contact?topic=support',
   demoUrl: '/contact?topic=demo',
   trialDays: 14,
 } as const;

@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from 'motion/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useCallback, useEffect, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useState, type CSSProperties, type MouseEvent } from 'react';
 import { Logo } from '@/components/logo';
 import { site } from '@/lib/site';
 
@@ -12,7 +12,7 @@ import { site } from '@/lib/site';
  * where it goes from any other page (its own page, which search engines can index).
  */
 const LINKS = [
-  { label: 'The day', home: '/#register', page: '/#register' },
+  { label: 'Home', home: '/', page: '/' },
   { label: 'Apps', home: '/#apps', page: '/apps' },
   { label: 'Pricing', home: '/#pricing', page: '/pricing' },
   { label: 'Questions', home: '/#faq', page: '/faq' },
@@ -21,15 +21,23 @@ const LINKS = [
 ] as const;
 
 /**
- * Where each home-page link's part of the page starts and ends (element ids). "The day" runs from
- * the morning register until the plan; the last one ends with its own section.
+ * Where each home-page link's part of the page starts and ends (element ids). "Home" runs from the
+ * top of the page until the apps; the last one ends with its own section.
  */
-const REGIONS: [label: string, start: string, end: string | null][] = [
-  ['The day', 'register', 'start'],
+const REGIONS: [label: string, start: string | null, end: string | null][] = [
+  ['Home', null, 'apps'],
   ['Apps', 'apps', 'pricing'],
   ['Pricing', 'pricing', 'faq'],
   ['Questions', 'faq', null],
 ];
+
+/** On the home page, Home goes back to the top smoothly instead of reloading the page. */
+function scrollToTop(event: MouseEvent<HTMLAnchorElement>) {
+  event.preventDefault();
+  window.history.replaceState(null, '', '/');
+  // The day engine scrolls the page (it runs the smooth scrolling).
+  window.dispatchEvent(new Event('krakye:top'));
+}
 
 /** The active link's underline: one soft curve that rises to its peak right of centre. */
 function Swoosh() {
@@ -78,9 +86,9 @@ function useActiveLabel() {
       const line = window.innerHeight * 0.4;
       let found: string | null = null;
       for (const [label, startId, endId] of REGIONS) {
-        const start = document.getElementById(startId);
+        const start = startId ? document.getElementById(startId) : document.body;
         if (!start) continue;
-        const top = start.getBoundingClientRect().top;
+        const top = startId ? start.getBoundingClientRect().top : -Infinity;
         const bottom = endId
           ? document.getElementById(endId)?.getBoundingClientRect().top ?? Infinity
           : start.getBoundingClientRect().bottom;
@@ -101,7 +109,9 @@ function useActiveLabel() {
     };
   }, [pathname]);
 
-  return pathname === '/' ? section : (LINKS.find(link => pathname === link.page || pathname.startsWith(`${link.page}/`))?.label ?? null);
+  return pathname === '/'
+    ? section
+    : (LINKS.find(link => link.page !== '/' && (pathname === link.page || pathname.startsWith(`${link.page}/`)))?.label ?? null);
 }
 
 /**
@@ -139,6 +149,7 @@ export function Nav() {
               <Link
                 key={label}
                 href={onHome ? home : page}
+                onClick={onHome && home === '/' ? scrollToTop : undefined}
                 aria-current={active === label ? 'page' : undefined}
                 className="relative transition hover:text-[var(--sky-ink,var(--ink))] aria-[current=page]:text-[var(--sky-ink,var(--ink))]"
               >
@@ -242,7 +253,10 @@ function MenuScreen({ active, onHome, onClose }: { active: string | null; onHome
           >
             <Link
               href={onHome ? home : page}
-              onClick={onClose}
+              onClick={event => {
+                if (onHome && home === '/') scrollToTop(event);
+                onClose();
+              }}
               aria-current={active === label ? 'page' : undefined}
               className="display relative block text-[clamp(2.6rem,12vw,3.6rem)] leading-none"
             >

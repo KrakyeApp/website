@@ -307,7 +307,7 @@ export function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col gap-6 border-t border-ink/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
         <Logo />
         <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-soft">
-          <Link href="/#register" className="hover:text-ink">The day</Link>
+          <Link href="/" className="hover:text-ink">Home</Link>
           <Link href="/apps" className="hover:text-ink">Apps</Link>
           <Link href="/pricing" className="hover:text-ink">Pricing</Link>
           <Link href="/faq" className="hover:text-ink">Questions</Link>
@@ -315,7 +315,12 @@ export function Footer() {
           <Link href="/contact" className="hover:text-ink">Contact</Link>
           <a href={site.signInUrl} target="_blank" rel="noopener" className="hover:text-ink">Sign in</a>
         </nav>
-        <p className="text-sm text-ink-faint">© Krakye</p>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-faint">
+          <Link href="/support" className="hover:text-ink">Support</Link>
+          <Link href="/terms" className="hover:text-ink">Terms</Link>
+          <Link href="/privacy" className="hover:text-ink">Privacy</Link>
+          <span>© Krakye</span>
+        </div>
       </div>
     </footer>
   );

@@ -113,10 +113,14 @@ export function DayEngine() {
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
+    // The header's Home link asks for this: Lenis owns the scroll, so it has to do the scrolling.
+    const toTop = () => (lenis ? lenis.scrollTo(0) : window.scrollTo({ top: 0 }));
     update();
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
+    window.addEventListener('krakye:top', toTop);
     return () => {
+      window.removeEventListener('krakye:top', toTop);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
       cancelAnimationFrame(frame);

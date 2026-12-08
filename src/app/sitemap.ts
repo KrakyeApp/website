@@ -11,6 +11,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ['/faq', 0.7],
     ['/blog', 0.7],
     ['/contact', 0.6],
+    ['/support', 0.4],
+    ['/terms', 0.3],
+    ['/privacy', 0.3],
   ];
   const posts = await getPosts();
   return [
