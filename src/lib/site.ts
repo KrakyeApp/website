@@ -2,7 +2,7 @@
  * Links and facts used across the site. Fill in the real addresses before launch: the admin app's
  * address comes from NEXT_PUBLIC_ADMIN_URL (e.g. https://app.your-domain.com).
  */
-const ADMIN_URL = (process.env.NEXT_PUBLIC_ADMIN_URL ?? 'https://krakyeadmin.vercel.app').replace(/\/$/, '');
+const ADMIN_URL = (process.env.NEXT_PUBLIC_ADMIN_URL ?? 'https://myschool.krakye.app').replace(/\/$/, '');
 
 export const site = {
   name: 'Krakye',

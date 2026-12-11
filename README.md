@@ -23,7 +23,7 @@ Set these in `.env.local` (or in the hosting provider):
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | This site's own address, used in the sitemap, robots file and canonical links. Optional: on Vercel it comes from the deployment (production domain in production, the deployment URL on previews), and locally it is `http://localhost:<PORT>`. Set it for a custom domain, e.g. `https://krakye.app`. |
 | `SITE_INDEXABLE` | `true` or `false` to say whether search engines may index this copy. Optional: by default Vercel production is indexable, Vercel preview and dev deployments are not, and local copies are. |
-| `NEXT_PUBLIC_ADMIN_URL` | The admin app's address. "Start free" goes to `/register-school`, "Sign in" to `/login`. Defaults to `https://krakyeadmin.vercel.app`. |
+| `NEXT_PUBLIC_ADMIN_URL` | The admin app's address. "Start free" goes to `/register-school`, "Sign in" to `/login`. Defaults to `https://myschool.krakye.app`. |
 | `NEXT_PUBLIC_TEACHER_PLAY_URL`, `NEXT_PUBLIC_TEACHER_APP_STORE_URL` | Store links for the teacher app. While empty, the Apps section says "Coming soon" for that store. |
 | `NEXT_PUBLIC_PARENT_PLAY_URL`, `NEXT_PUBLIC_PARENT_APP_STORE_URL` | The same for the parent app. |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Where the contact form's "Send by email" goes; also shown on the contact and maintenance pages. |
